@@ -44,6 +44,9 @@ npm run build
 # Build + restart on file changes
 npm run dev
 
+# Open MCP Inspector configured for the HTTP endpoint
+npm run inspect:http
+
 # Lint
 npm run lint
 npm run lint:fix
@@ -63,6 +66,40 @@ npm start
 ```
 
 The server starts at `http://localhost:<PORT>` with the MCP endpoint at `/mcp`.
+
+---
+
+## Testing with MCP Inspector over HTTP
+
+This server already supports the Inspector over `streamable-http`. You do **not** need `stdio` mode.
+
+### UI workflow
+
+Start the bridge:
+
+```powershell
+npm start
+```
+
+In a second terminal, start the Inspector UI with the repo config:
+
+```powershell
+npm run inspect:http
+```
+
+The included `mcp.json` points the Inspector at:
+
+```text
+http://localhost:5100/mcp
+```
+
+If the Inspector does not auto-select the server, choose `default-server` in the UI.
+
+### Notes
+
+- The bridge process must already be running before the Inspector connects.
+- The transport type is `streamable-http`.
+- If you change `PORT`, update `mcp.json`.
 
 ---
 

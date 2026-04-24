@@ -60,5 +60,5 @@ app.all("/mcp", async (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`MCP Context Bridge listening on http://localhost:${PORT}`);
-  console.log(`Configure both IDEs to connect to: http://localhost:${PORT}/mcp`);
+  console.log(`Configure any IDEs or assistants to connect to: http://localhost:${PORT}/mcp`);
 });

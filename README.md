@@ -103,6 +103,64 @@ If the Inspector does not auto-select the server, choose `default-server` in the
 
 ---
 
+## IDE `mcp.json` examples
+
+The root `mcp.json` in this repo is for the MCP Inspector. IDE clients use the same endpoint, but not always the same file location or top-level JSON key.
+
+Common endpoint: `http://localhost:5100/mcp`
+
+- The entry name is just a client-side label, but using `mcp-context-bridge` keeps it consistent with the actual server name.
+- VS Code and Visual Studio use `servers`.
+- JetBrains AI Assistant uses `mcpServers`.
+- If you change `PORT`, update the URL in the client config.
+
+### VS Code
+
+Use `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "mcp-context-bridge": {
+      "type": "http",
+      "url": "http://localhost:5100/mcp"
+    }
+  }
+}
+```
+
+### IntelliJ IDEA / JetBrains AI Assistant
+
+In `Settings | Tools | AI Assistant | Model Context Protocol (MCP)`, add an HTTP server and paste:
+
+```json
+{
+  "mcpServers": {
+    "mcp-context-bridge": {
+      "url": "http://localhost:5100/mcp"
+    }
+  }
+}
+```
+
+### Visual Studio
+
+Use `.mcp.json` in the solution root or `%USERPROFILE%\.mcp.json` for a user-wide setup:
+
+```json
+{
+  "servers": {
+    "mcp-context-bridge": {
+      "url": "http://localhost:5100/mcp"
+    }
+  }
+}
+```
+
+Visual Studio also auto-discovers `.vscode/mcp.json`.
+
+---
+
 ## Project structure
 
 ```

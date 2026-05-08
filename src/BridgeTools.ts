@@ -28,7 +28,7 @@ export function registerTools(server: McpServer, store: SharedContextStore): voi
         "Use this after you analyze code in the other repo, identify a required change, or need to hand off decisions or constraints. " +
         "The thread starts with status 'pending', so the other assistant can find it via list_contexts(status='pending'), read it with get_context, mark it 'in-progress', apply the fix, reply, and finally mark it 'done'. " +
         "The key is the topic name shared by both assistants (for example 'race-condition-fix' or 'api-contract'). " +
-        "If a thread with this key already exists, it will be replaced.",
+        "The key must be unique; if a thread with this key already exists, this returns an error instead of replacing it.",
       inputSchema: {
         key: z
           .string()
@@ -49,6 +49,18 @@ export function registerTools(server: McpServer, store: SharedContextStore): voi
     },
     async ({ key, source, content }) => {
       const thread = store.post(key, source, content);
+      if (!thread) {
+        return {
+          content: [
+            {
+              type: "text" as const,
+              text: `Thread '${key}' already exists. Use reply_context to add a message or remove_context before posting a new thread with the same key.`,
+            },
+          ],
+          isError: true,
+        };
+      }
+
       const ts = thread.messages[0].timestamp.toISOString();
       return {
         content: [
@@ -97,6 +109,7 @@ export function registerTools(server: McpServer, store: SharedContextStore): voi
               text: `No thread found for key '${key}'. Use post_context to start a new thread.`,
             },
           ],
+          isError: true,
         };
       }
       const msgNum = thread.messages.length;
@@ -137,6 +150,7 @@ export function registerTools(server: McpServer, store: SharedContextStore): voi
               text: `No thread found for key '${key}'.`,
             },
           ],
+          isError: true,
         };
       }
       return {
@@ -174,6 +188,7 @@ export function registerTools(server: McpServer, store: SharedContextStore): voi
               text: `No thread found for key '${key}'. Use list_contexts to see available threads.`,
             },
           ],
+          isError: true,
         };
       }
       return {
@@ -241,6 +256,7 @@ export function registerTools(server: McpServer, store: SharedContextStore): voi
             text: removed ? `Thread '${key}' removed.` : `No thread found for key '${key}'.`,
           },
         ],
+        ...(removed ? {} : { isError: true }),
       };
     },
   );

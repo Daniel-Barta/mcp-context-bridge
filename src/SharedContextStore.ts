@@ -17,7 +17,9 @@ export interface ContextThread {
 export class SharedContextStore {
   private threads = new Map<string, ContextThread>();
 
-  post(key: string, source: string, content: string): ContextThread {
+  post(key: string, source: string, content: string): ContextThread | undefined {
+    if (this.threads.has(key)) return undefined;
+
     const message: ContextMessage = { source, content, timestamp: new Date() };
     const thread: ContextThread = { key, status: "pending", messages: [message] };
     this.threads.set(key, thread);

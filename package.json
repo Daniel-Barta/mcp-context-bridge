@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "MCP Shared Context Server — enables Copilot instances in different IDEs to share context",
   "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "clean": "rimraf dist",
     "build": "tsup",

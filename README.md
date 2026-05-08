@@ -6,7 +6,7 @@ TypeScript implementation of the **MCP Context Bridge server** — a lightweight
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) v20 or later
+- [Node.js](https://nodejs.org/) v20.19.0 or later
 - npm v10 or later
 
 ---

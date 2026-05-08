@@ -10,6 +10,7 @@ import { randomUUID } from "node:crypto";
 import { SharedContextStore } from "./SharedContextStore.js";
 import { registerTools } from "./BridgeTools.js";
 
+const HOST = process.env.HOST ?? "127.0.0.1";
 const PORT = Number(process.env.PORT ?? 5100);
 
 // Single shared store across all connections.
@@ -58,7 +59,7 @@ app.all("/mcp", async (req, res) => {
   await transport.handleRequest(req, res, req.body);
 });
 
-app.listen(PORT, () => {
-  console.log(`MCP Context Bridge listening on http://localhost:${PORT}`);
-  console.log(`Configure any IDEs or assistants to connect to: http://localhost:${PORT}/mcp`);
+app.listen(PORT, HOST, () => {
+  console.log(`MCP Context Bridge listening on http://${HOST}:${PORT}`);
+  console.log(`Configure any IDEs or assistants to connect to: http://${HOST}:${PORT}/mcp`);
 });

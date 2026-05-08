@@ -10,8 +10,19 @@ import { randomUUID } from "node:crypto";
 import { SharedContextStore } from "./SharedContextStore.js";
 import { registerTools } from "./BridgeTools.js";
 
+function parsePort(value: string | undefined, defaultPort: number): number {
+  if (value === undefined) {
+    return defaultPort;
+  }
+  const port = Number(value);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error(`Invalid PORT value "${value}". Expected an integer between 1 and 65535.`);
+  }
+  return port;
+}
+
 const HOST = process.env.HOST ?? "127.0.0.1";
-const PORT = Number(process.env.PORT ?? 5100);
+const PORT = parsePort(process.env.PORT, 5100);
 
 // Single shared store across all connections.
 const store = new SharedContextStore();

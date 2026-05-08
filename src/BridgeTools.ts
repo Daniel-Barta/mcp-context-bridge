@@ -2,7 +2,8 @@
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { SharedContextStore, ContextThread, ContextMessage } from "./SharedContextStore.js";
+import { SharedContextStore } from "./SharedContextStore.js";
+import type { ContextThread, ContextMessage } from "./SharedContextStore.js";
 
 function formatMessage(msg: ContextMessage, index: number): string {
   return `  #${index + 1} [${msg.source}] at ${msg.timestamp.toISOString()}:\n  ${msg.content}`;
@@ -267,6 +268,7 @@ export function registerTools(server: McpServer, store: SharedContextStore): voi
       description:
         "Clear the entire shared context store across all topics. " +
         "Use this only when starting a completely new task or session and you intentionally want to discard every existing thread.",
+      inputSchema: {},
     },
     async () => {
       store.clear();

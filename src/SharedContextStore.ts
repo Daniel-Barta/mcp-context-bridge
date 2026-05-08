@@ -1,4 +1,4 @@
-// SharedContextStore — Thread-safe in-memory store for shared context threads between Copilot instances.
+// SharedContextStore — In-memory store for shared context threads within a single Node.js process/event loop.
 
 export type ThreadStatus = "pending" | "in-progress" | "done";
 

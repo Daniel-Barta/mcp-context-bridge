@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "default-server": {
+      "type": "streamable-http",
+      "url": "http://127.0.0.1:5100/mcp",
+      "note": "Run npm start before connecting from the MCP Inspector."
+    }
+  }
+}

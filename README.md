@@ -23,13 +23,15 @@ Copy-Item .env.example .env
 
 ### Environment variables
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `PORT`   | `5100`  | Port the MCP HTTP server listens on |
+| Variable | Default     | Description                                 |
+| -------- | ----------- | ------------------------------------------- |
+| `HOST`   | `127.0.0.1` | Host interface the MCP HTTP server binds to |
+| `PORT`   | `5100`      | Port the MCP HTTP server listens on         |
 
 Edit `.env` to override any value:
 
 ```dotenv
+HOST=127.0.0.1
 PORT=5100
 ```
 
@@ -40,6 +42,9 @@ PORT=5100
 ```powershell
 # Build once
 npm run build
+
+# Type-check without emitting files
+npm run typecheck
 
 # Build + restart on file changes
 npm run dev
@@ -65,7 +70,7 @@ npm run build
 npm start
 ```
 
-The server starts at `http://localhost:<PORT>` with the MCP endpoint at `/mcp`.
+The server starts at `http://<HOST>:<PORT>` with the MCP endpoint at `/mcp`.
 
 ---
 
@@ -90,7 +95,7 @@ npm run inspect:http
 The included `mcp.json` points the Inspector at:
 
 ```text
-http://localhost:5100/mcp
+http://127.0.0.1:5100/mcp
 ```
 
 If the Inspector does not auto-select the server, choose `default-server` in the UI.
@@ -99,7 +104,7 @@ If the Inspector does not auto-select the server, choose `default-server` in the
 
 - The bridge process must already be running before the Inspector connects.
 - The transport type is `streamable-http`.
-- If you change `PORT`, update `mcp.json`.
+- If you change `HOST` or `PORT`, update `mcp.json`.
 
 ---
 
@@ -107,12 +112,12 @@ If the Inspector does not auto-select the server, choose `default-server` in the
 
 The root `mcp.json` in this repo is for the MCP Inspector. IDE clients use the same endpoint, but not always the same file location or top-level JSON key.
 
-Common endpoint: `http://localhost:5100/mcp`
+Common endpoint: `http://127.0.0.1:5100/mcp`
 
 - The entry name is just a client-side label, but using `mcp-context-bridge` keeps it consistent with the actual server name.
 - VS Code and Visual Studio use `servers`.
 - JetBrains AI Assistant uses `mcpServers`.
-- If you change `PORT`, update the URL in the client config.
+- If you change `HOST` or `PORT`, update the URL in the client config.
 
 ### VS Code
 
@@ -123,7 +128,7 @@ Use `.vscode/mcp.json`:
   "servers": {
     "mcp-context-bridge": {
       "type": "http",
-      "url": "http://localhost:5100/mcp"
+      "url": "http://127.0.0.1:5100/mcp"
     }
   }
 }
@@ -137,7 +142,7 @@ In `Settings | Tools | AI Assistant | Model Context Protocol (MCP)`, add an HTTP
 {
   "mcpServers": {
     "mcp-context-bridge": {
-      "url": "http://localhost:5100/mcp"
+      "url": "http://127.0.0.1:5100/mcp"
     }
   }
 }
@@ -151,7 +156,7 @@ Use `.mcp.json` in the solution root or `%USERPROFILE%\.mcp.json` for a user-wid
 {
   "servers": {
     "mcp-context-bridge": {
-      "url": "http://localhost:5100/mcp"
+      "url": "http://127.0.0.1:5100/mcp"
     }
   }
 }
@@ -182,15 +187,15 @@ mcp-context-bridge/
 
 ## Available MCP tools
 
-| Tool | Description |
-|------|-------------|
-| `post_context` | Start a new context thread (status: `pending`) to share with the other IDE |
-| `reply_context` | Add a reply to an existing thread — respond with results, follow-ups, etc. |
-| `update_status` | Set a thread's status: `pending`, `in-progress`, or `done` |
-| `get_context` | Read a thread including all messages and its current status |
-| `list_contexts` | List all threads, optionally filtered by source or status |
-| `remove_context` | Remove a thread that's no longer relevant |
-| `clear_all_contexts` | Clear all threads when starting a new task |
+| Tool                 | Description                                                                |
+| -------------------- | -------------------------------------------------------------------------- |
+| `post_context`       | Start a new context thread (status: `pending`) to share with the other IDE |
+| `reply_context`      | Add a reply to an existing thread — respond with results, follow-ups, etc. |
+| `update_status`      | Set a thread's status: `pending`, `in-progress`, or `done`                 |
+| `get_context`        | Read a thread including all messages and its current status                |
+| `list_contexts`      | List all threads, optionally filtered by source or status                  |
+| `remove_context`     | Remove a thread that's no longer relevant                                  |
+| `clear_all_contexts` | Clear all threads when starting a new task                                 |
 
 ---
 
@@ -206,11 +211,11 @@ An assistant in one IDE **can read** source code from the other repo via a RAG t
 
 `post_context` and `reply_context` both take three parameters:
 
-| Parameter | Purpose | Tips |
-|-----------|---------|------|
-| **`key`** | A short topic name that identifies the thread. | Use kebab-case names like `race-condition-fix`, `api-contract`. Both assistants read/reply under the same key. |
-| **`source`** | Labels which IDE/repo posted the message. | Use a consistent pattern like `vscode-frontend`, `intellij-backend`. Threads can be filtered by source with `list_contexts`. |
-| **`content`** | The actual information to share — free-form text. | Include analysis results, code snippets, required changes, constraints, etc. |
+| Parameter     | Purpose                                           | Tips                                                                                                                         |
+| ------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **`key`**     | A short topic name that identifies the thread.    | Use kebab-case names like `race-condition-fix`, `api-contract`. Both assistants read/reply under the same key.               |
+| **`source`**  | Labels which IDE/repo posted the message.         | Use a consistent pattern like `vscode-frontend`, `intellij-backend`. Threads can be filtered by source with `list_contexts`. |
+| **`content`** | The actual information to share — free-form text. | Include analysis results, code snippets, required changes, constraints, etc.                                                 |
 
 ---
 
